@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCCoER | Pika Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Welcome to PCCoER</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Admissions</a></li>
+        <li><a href="#">Departments</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <h2>About PCCoER</h2>
+    <p>
+      Pimpri Chinchwad College of Engineering and Research (PCCoER) is committed to excellence in education and innovation. Let our chatbot Pika help you with admissions, cutoffs, courses, and more!
+    </p>
+    <img src="{{ url_for('static', filename='campus.jpg.jpeg') }}" alt="PCCoER Campus" class="styled-image">
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 PCCoER College. All rights reserved.
+  </footer>
+
+  <!-- Pika Floating Button and Chat Popup -->
+  <div id="pika-container">
+    <div id="pika-speech">Hey there! Need help with admissions?</div>
+    <div id="pika-button" onclick="openPikaPopup()">
+      <img src="{{ url_for('static', filename='pika.webp') }}" alt="Chat with Pika" />
+    </div>
+  </div>
+
+  <div id="pika-popup">
+    <div id="pika-chatbox">
+      <span id="close-btn" onclick="closePikaPopup()">&times;</span>
+      <iframe src="{{ url_for('chat') }}" width="100%" height="100%" frameborder="0"></iframe>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function openPikaPopup() {
+      const pikaBtn = document.getElementById("pika-button");
+      const popup = document.getElementById("pika-popup");
+
+      const rect = pikaBtn.getBoundingClientRect();
+      popup.style.left = (rect.left + window.scrollX + rect.width / 2 - 200) + "px";
+      popup.style.top = (rect.top + window.scrollY - 520) + "px";
+      popup.style.display = "block";
+    }
+
+    function closePikaPopup() {
+      document.getElementById("pika-popup").style.display = "none";
+    }
+
+    window.onload = function () {
+      setTimeout(() => {
+        document.getElementById('pika-speech').classList.add('show');
+      }, 2000);
+    };
+  </script>
+  <script>
+    function openPikaPopup() {
+      const pikaBtn = document.getElementById("pika-button");
+      const popup = document.getElementById("pika-popup");
+  
+      const rect = pikaBtn.getBoundingClientRect();
+      popup.style.left = (rect.left + window.scrollX + rect.width / 2 - 200) + "px";
+      popup.style.top = (rect.top + window.scrollY - 520) + "px";
+      popup.style.display = "block";
+    }
+  
+    function closePikaPopup() {
+      document.getElementById("pika-popup").style.display = "none";
+    }
+  
+    window.onload = function () {
+      const pika = document.getElementById('pika-button');
+      const speech = document.getElementById('pika-speech');
+  
+      // Add entrance animation
+      pika.classList.add('pika-home-animate');
+      speech.classList.add('bubble-animate');
+  
+      // Start floating loop after entrance animation finishes
+      setTimeout(() => {
+        pika.classList.remove('pika-home-animate');
+        pika.classList.add('pika-float-loop');
+        speech.classList.add('show'); // ensures the bubble becomes visible
+      }, 1000); // wait until entrance animation finishes
+    };
+  </script>
+  
+</body>
+</html>
